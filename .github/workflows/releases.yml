@@ -1,9 +1,9 @@
-# Smoke test of the latest releases of appose-python and appose-java, as users
+# Tests the latest releases of appose-python and appose-java together, as users
 # install them: appose from PyPI, and appose-java from Maven Central. Unlike the
-# main build, which tests the latest code of each against the other, this
-# catches problems with what has actually been published.
+# main build, which tests the latest code of appose-python against appose-java,
+# this catches problems with what has actually been published.
 
-name: smoke
+name: releases
 
 on:
   schedule:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  smoke:
+  test-releases:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -40,10 +40,10 @@ jobs:
         python -m pip install appose
         mvn -B -f appose.pom dependency:copy-dependencies -DoutputDirectory="$RUNNER_TEMP/appose-java"
 
-    - name: Run the smoke test
+    - name: Test the releases
       shell: bash
       # NB: Run from outside the source tree, so that Python imports the
       # released appose, not the one in this repository.
       working-directory: ${{ runner.temp }}
       run: |
-        python "$GITHUB_WORKSPACE/.github/smoke/smoke.py" "$RUNNER_TEMP/appose-java"
+        python "$GITHUB_WORKSPACE/.github/releases/check_releases.py" "$RUNNER_TEMP/appose-java"

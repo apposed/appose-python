@@ -1,6 +1,7 @@
 """
-Smoke test of released Appose: run from outside the source tree, with appose
-installed from PyPI, and appose-java's release in target/dependency.
+Check of released Appose: run from outside the source tree, with appose
+installed from PyPI, and the directory of appose-java's release JARs given
+as the argument.
 """
 
 import sys
@@ -16,7 +17,7 @@ def worker_info(service):
 
 
 # A Python worker, in an environment built as a user would.
-env = appose.uv().include("cowsay").base("target/smoke-env").log_debug().build()
+env = appose.uv().include("cowsay").base("target/releases-env").log_debug().build()
 with env.python() as python:
     task = python.task("import cowsay\ncowsay.get_output_string('cow', 'moo')")
     output = task.wait_for().result()
@@ -30,4 +31,4 @@ with appose.system().groovy(class_path=class_path) as groovy:
     assert groovy.task("6 * 7").wait_for().result() == 42
     print(f"Groovy worker: {worker_info(groovy)}")
 
-print("Smoke test passed.")
+print("Releases check passed.")
