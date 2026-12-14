@@ -54,7 +54,7 @@ jobs:
     # NB: Let uv install Python, since actions/setup-python lacks builds of
     # older versions (e.g. 3.9) on newer runner images (e.g. Ubuntu 26.04).
     - name: Set up uv and Python
-      uses: astral-sh/setup-uv@v10
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
         python-version: ${{ matrix.python-version }}
         # NB: The uv package cache is handled below.
