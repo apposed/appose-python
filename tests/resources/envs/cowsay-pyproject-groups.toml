@@ -2,7 +2,7 @@
 name = "cowsay-groups-test"
 version = "0.1.0"
 description = "Test project for cowsay with dependency groups"
-requires-python = ">=3.10"
+requires-python = ">=3.9"
 dependencies = [
     "appose>=0.1.0",
 ]
