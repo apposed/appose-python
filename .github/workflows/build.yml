@@ -36,13 +36,17 @@ on:
 
 jobs:
   build:
+    name: ${{ matrix.os }}, Python ${{ matrix.python-version }}, appose-java ${{ matrix.appose-java }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.10", "3.13"]
+        python-version: ["3.9", "3.13"]
+        # NB: Test against both the latest code and the latest release of
+        # appose-java, since users may combine this code with either.
+        appose-java: [main, release]
 
     steps:
     - uses: actions/checkout@v4
@@ -110,11 +114,13 @@ jobs:
           ${{ runner.os }}-mamba-pkgs-
 
     - name: Check out and build appose-java
+      if: matrix.appose-java == 'main'
       shell: bash
       run: |
         .github/checkout-sibling.sh appose-java
         mvn -B -f ../appose-java/pom.xml -DskipTests compile dependency:copy-dependencies
 
+    # NB: Without a sibling appose-java, bin/test.sh fetches its latest release.
     - name: Run the tests
       shell: bash
       env:
